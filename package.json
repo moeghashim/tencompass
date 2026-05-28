@@ -1,0 +1,28 @@
+{
+  "name": "tencompass",
+  "version": "0.1.0",
+  "description": "Local-first decision review system for Codex sessions.",
+  "main": "dist/index.js",
+  "bin": {
+    "tencompass": "dist/index.js"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts --sessions tests/fixtures/codex-sessions --now 2026-05-28T18:00:00.000Z --output reports/sample",
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "report": "tsx src/index.ts",
+    "view": "tsx src/index.ts --write-html-report --open-html-report --write-json-render-spec",
+    "playground": "tsx src/index.ts --write-json-render-spec --copy-json-render-prompt --open-json-render",
+    "test": "node --import tsx --test tests/**/*.test.ts"
+  },
+  "keywords": [
+    "codex",
+    "decision-review",
+    "local-first"
+  ],
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  }
+}
